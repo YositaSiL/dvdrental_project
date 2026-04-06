@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Film DVD - PostgreSQL</title>
+    <link rel="stylesheet" href="{% static 'dvdrental_prediction/css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'movie_list' %}">Movie List</a></li>
+            <li><a href="{% url 'predict' %}">Predict</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Daftar Film DVD (PostgreSQL)</h1>
+
+        <div class="search-section" style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <form method="GET" action="{% url 'search_result' %}">
+                <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                    <div>
+                        <label>Cari Aktor:</label> 
+                        {{ form.actor_name }}
+                    </div>
+                    
+                    <div>
+                        <label>Kategori:</label>
+                        {{ form.category }}
+                    </div>
+
+                    <button type="submit" style="background: #ffca28; color: #1a237e; border: none; padding: 8px 20px; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                        Cari Film
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Judul</th>
+                    <th>Genre</th>
+                    <th>Tahun Rilis</th>
+                    <th>Bahasa</th>
+                    <th>Aksi</th> 
+                </tr>
+            </thead>
+            <tbody>
+                {% for movie in movies %}
+                <tr>
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.release_year }}</td>
+                    <td>{{ movie.language.name }}</td>
+                    <td>
+                        <a href="{% url 'movie_detail' movie.id %}" style="color: #1a237e; font-weight: bold;">Detail</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Belum ada data DVD. Silakan tambah melalui halaman Admin.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="{% url 'home' %}" style="text-decoration: none; color: #1a237e; font-weight: bold;">← Kembali ke Home</a>
+        </div>
+    </div>
+
+    <footer style="margin-top: 50px; padding: 20px; text-align: center; color: #888; border-top: 1px solid #eee; font-size: 0.9em;">
+        <p>&copy; 2026 G-Willing Digital Hub | Developed by Yosita Silitonga</p>
+        <p>President University - Data Science Project</p>
+    </footer>
+</body>
+</html>

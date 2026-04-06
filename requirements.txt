@@ -1,0 +1,6 @@
+django
+joblib
+scikit-learn
+pandas
+numpy
+psycopg2

@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Pencarian</title>
+    <link rel="stylesheet" href="{% static 'dvdrental_prediction/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Hasil Pencarian untuk: "{{ query }}"</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Judul Film</th>
+                    <th>Genre</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for movie in results %}
+                <tr>
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td><a href="{% url 'movie_detail' movie.id %}">Lihat Detail</a></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Tidak ditemukan film dengan aktor tersebut.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'movie_list' %}" style="display: block; margin-top: 20px;">Kembali ke Pencarian</a>
+    </div>
+</body>
+</html>

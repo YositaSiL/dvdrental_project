@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project - DVD Rental Prediction</title>
+    <link rel="stylesheet" href="{% static 'dvdrental_prediction/css/style.css' %}">
+    <style>
+        .about-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .tech-badge {
+            display: inline-block;
+            background: #f0f2f5;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9em;
+            color: #1a237e;
+            font-weight: bold;
+            border: 1px solid #d1d9e6;
+        }
+        .service-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+            border-left: 3px solid #ffca28;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'movie_list' %}">Movie List</a></li>
+            <li><a href="{% url 'predict' %}">Predict</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="max-width: 900px; margin: 40px auto;">
+        
+        <div class="about-card" style="text-align: center;">
+            <h2 style="color: #1a237e; margin-bottom: 5px;">G-willing Digital Hub</h2>
+            <p style="font-style: italic; color: #777; margin-bottom: 30px;">"Empowering Creativity through Digital Assets"</p>
+            
+            <div style="text-align: left; line-height: 1.8; color: #444;">
+                <p>
+                    <strong>G-willing</strong> adalah platform inovatif yang dikembangkan oleh <strong>Yosita Silitonga</strong>, 
+                    mahasiswi Data Science di President University. Berawal dari visi untuk mempermudah akses terhadap aset digital berkualitas, 
+                    G-willing hadir sebagai solusi bagi para kreator konten, pemilik bisnis UMKM, dan pengembang web.
+                </p>
+                
+                <h4 style="color: #1a237e; border-bottom: 2px solid #ffca28; display: inline-block; margin-top: 20px;">Layanan Utama Kami:</h4>
+                <ul class="service-list" style="list-style: none; padding: 0; margin-top: 15px;">
+                    <li>✨ <strong>Premium Canva Templates:</strong> Desain siap pakai untuk media sosial dan presentasi.</li>
+                    <li>🎬 <strong>Video Assets:</strong> Elemen video profesional untuk meningkatkan <i>engagement</i>.</li>
+                    <li>🌐 <strong>Website Design:</strong> Template web yang responsif dan modern.</li>
+                    <li>📊 <strong>Data Analytics:</strong> Layanan integrasi data berbasis Django dan PostgreSQL.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <h3 style="color: #1a237e; border-left: 5px solid #1a237e; padding-left: 15px;">Tentang Proyek Ini</h3>
+            <div style="line-height: 1.7; color: #333; margin-top: 20px;">
+                <p>
+                    Aplikasi ini dikembangkan sebagai bagian dari tugas mata kuliah <b>IS 2024 Class 1 DS</b>. 
+                    Fokus utama proyek ini adalah mengintegrasikan manajemen database relasional dengan model klasifikasi cerdas (SVM) 
+                    untuk memprediksi pola peminjaman DVD berdasarkan data historis.
+                </p>
+                
+                <div style="margin: 25px 0;">
+                    <span class="tech-badge">Django Framework</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">SVM Machine Learning</span>
+                    <span class="tech-badge">Scikit-Learn</span>
+                    <span class="tech-badge">HTML5 & CSS3</span>
+                </div>
+
+                <h4 style="color: #1a237e;">Tujuan Riset:</h4>
+                <p>
+                    Menganalisis pola penyewaan film untuk memprediksi apakah sebuah judul baru akan menjadi 
+                    <b style="color: #2e7d32;">SANGAT POPULER</b> atau memiliki minat <b style="color: #c62828;">SEWA STANDAR</b>.
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'home' %}" style="text-decoration: none; color: #1a237e; font-weight: bold; border-bottom: 2px solid #1a237e; padding-bottom: 5px;">
+                ← Kembali ke Beranda
+            </a>
+        </div>
+    </div>
+
+    <footer style="margin-top: 80px; padding: 30px; text-align: center; color: #888; border-top: 1px solid #eee; font-size: 0.9em;">
+        <p>&copy; 2026 <strong>G-Willing Digital Hub</strong> | Developed by Yosita Silitonga</p>
+        <p>President University - Data Science Project</p>
+    </footer>
+</body>
+</html>

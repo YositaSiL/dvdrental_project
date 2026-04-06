@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - DVD Rental Prediction</title>
+    <link rel="stylesheet" href="{% static 'dvdrental_prediction/css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'movie_list' %}">Movie List</a></li>
+            <li><a href="{% url 'predict' %}">Predict</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="text-align: center;">
+        <img src="{% static 'dvdrental_prediction/images/logo.jpg' %}" alt="Logo DVD" width="150" style="margin-bottom: 10px; border-radius: 50%;">
+        
+        <h1>Selamat Datang di G-Willing Digital Hub</h1>
+        <p style="font-size: 1.1em; color: #555; margin-bottom: 30px;">
+            Platform cerdas untuk manajemen koleksi film dan prediksi tren pasar menggunakan Machine Learning.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px;">
+            <div style="padding: 20px; border: 1px solid #ddd; border-radius: 12px; background: #f8f9fa;">
+                <h3>Database Film</h3>
+                <p>Lihat koleksi DVD yang tersimpan di PostgreSQL.</p>
+                <a href="{% url 'movie_list' %}" style="color: #1a237e; font-weight: bold; text-decoration: none;">Buka Movie List →</a>
+            </div>
+            <div style="padding: 20px; border: 1px solid #ddd; border-radius: 12px; background: #f8f9fa;">
+                <h3>Prediksi AI</h3>
+                <p>Analisis popularitas film dengan algoritma SVM.</p>
+                <a href="{% url 'predict' %}" style="color: #1a237e; font-weight: bold; text-decoration: none;">Mulai Prediksi →</a>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 40px 0;">
+
+        <h3 style="color: #1a237e;">Pratinjau Koleksi DVD</h3>
+        <table style="width:100%; margin-top: 10px;">
+            <thead>
+                <tr>
+                    <th>Judul</th>
+                    <th>Genre</th>
+                    <th>Tahun Rilis</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in dvds %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.genre }}</td>
+                    <td>{{ item.release_year }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Belum ada data DVD. Silakan tambah melalui halaman Admin.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <footer style="margin-top: 50px; padding: 20px; text-align: center; color: #888; border-top: 1px solid #eee; font-size: 0.9em;">
+    <p>&copy; 2026 G-Willing Digital Hub | Developed by Yosita Silitonga</p>
+    <p>President University - Data Science Project</p>
+</footer>
+</body>
+</html>

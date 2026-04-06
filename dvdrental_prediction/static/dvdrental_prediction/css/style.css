@@ -1,0 +1,117 @@
+/* General Styling */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    color: #1c1e21;
+}
+
+/* Modern Navigation */
+nav {
+    background-color: #1a237e; /* Navy Blue */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav li a {
+    display: block;
+    color: #ffffff;
+    text-align: center;
+    padding: 16px 24px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+nav li a:hover {
+    background-color: #283593;
+    color: #ffca28; /* Gold Accent */
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+h1 {
+    color: #1a237e;
+    text-align: center;
+    margin-top: 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+}
+
+/* Table Styling (Consistent with Navy Theme) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+}
+
+table th {
+    background-color: #1a237e;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+table tr:hover {
+    background-color: #e8eaf6;
+    transition: background 0.2s;
+}
+
+/* Form & Result Styling */
+.predict-form { max-width: 500px; margin: 0 auto; }
+label { display: block; margin: 15px 0 5px; font-weight: bold; color: #555; }
+input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+
+button {
+    width: 100%;
+    background-color: #1a237e;
+    color: white;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover { background-color: #ffca28; color: #1a237e; }
+
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e8eaf6;
+    border-left: 8px solid #ffca28;
+    border-radius: 8px;
+    text-align: center;
+}

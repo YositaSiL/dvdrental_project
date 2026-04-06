@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Film - {{ dvd.title }}</title>
+    <link rel="stylesheet" href="{% static 'dvdrental_prediction/css/style.css' %}">
+    <style>
+        .badge-category {
+            background: #e8eaf6; 
+            padding: 4px 10px; 
+            border-radius: 20px; 
+            color: #1a237e;
+            font-size: 0.85em;
+            font-weight: bold;
+            border: 1px solid #c5cae9;
+        }
+        .status-available { color: #2e7d32; font-weight: bold; background: #e8f5e9; padding: 4px 8px; border-radius: 4px; }
+        .status-rented { color: #c62828; font-weight: bold; background: #ffebee; padding: 4px 8px; border-radius: 4px; }
+        .detail-card {
+            background: #fff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            line-height: 1.8;
+            border-top: 5px solid #1a237e;
+        }
+    </style>
+</head>
+<body style="background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <div class="container" style="max-width: 800px; margin: 40px auto; padding: 20px;">
+        
+        <div class="detail-card">
+            <h1 style="color: #1a237e; margin-top: 0;">{{ dvd.title }}</h1>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                <p><strong>Genre:</strong> {{ dvd.genre }}</p>
+                <p><strong>Tahun Rilis:</strong> {{ dvd.release_year }}</p>
+                <p><strong>Bahasa:</strong> {{ dvd.language.name }}</p>
+                <p><strong>Status:</strong> 
+                    {% if dvd.is_available %} 
+                        <span class="status-available">✔ Tersedia</span> 
+                    {% else %} 
+                        <span class="status-rented">✖ Dipinjam</span> 
+                    {% endif %}
+                </p>
+            </div>
+
+            <p><strong>Kategori:</strong> 
+                {% for cat in dvd.categories.all %}
+                    <span class="badge-category">{{ cat.name }}</span>
+                {% empty %}
+                    <span style="color: #888; font-style: italic;">Tidak ada kategori.</span>
+                {% endfor %}
+            </p>
+
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+            <h3 style="color: #1a237e;">Daftar Aktor</h3>
+            <ul style="list-style-type: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px;">
+                {% for actor in dvd.actors.all %}
+                    <li style="background: #f0f0f0; padding: 5px 15px; border-radius: 5px; border-left: 3px solid #ffca28;">
+                        {{ actor.first_name }} {{ actor.last_name }}
+                    </li>
+                {% empty %}
+                    <li style="color: #888; font-style: italic;">Tidak ada data aktor untuk film ini.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="{% url 'movie_list' %}" style="text-decoration: none; color: #1a237e; font-weight: bold; border: 2px solid #1a237e; padding: 12px 25px; border-radius: 8px; transition: 0.3s;" onmouseover="this.style.background='#1a237e'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#1a237e';">
+                ← Kembali ke Daftar Film
+            </a>
+        </div>
+    </div>
+
+    <footer style="margin-top: 60px; padding-bottom: 30px; text-align: center; color: #999; font-size: 0.85em;">
+        <p>&copy; 2026 Developed by **Yosita Silitonga** | President University</p>
+        <p style="color: #ffca28; font-weight: bold;">G-willing Digital Hub</p>
+    </footer>
+
+</body>
+</html>
